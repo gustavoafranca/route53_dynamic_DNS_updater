@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  dns-updater:
+    build: .
+    container_name: route53-dns-updater
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - DOMAIN_NAME=${DOMAIN_NAME}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+      - AWS_REGION=${AWS_REGION:-us-east-1}
+      - CHECK_INTERVAL=${CHECK_INTERVAL:-300}
+      - DNS_TTL=${DNS_TTL:-60}
+    network_mode: host
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
